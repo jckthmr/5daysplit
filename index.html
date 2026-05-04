@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-Day Training Split</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface: #151820;
+    --border: #1f2430;
+    --accent-push: #e85d3a;
+    --accent-pull: #3a8fe8;
+    --accent-legs: #c25de8;
+    --accent-upper: #e8a43a;
+    --accent-lower: #3ae87a;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --warm: #2a2d38;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+min-height: 100vh;
+padding: 2rem 1rem;
+}
+
+.page {
+max-width: 860px;
+margin: 0 auto;
+}
+
+header {
+text-align: center;
+margin-bottom: 3rem;
+}
+
+header h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(2.8rem, 8vw, 5rem);
+letter-spacing: 0.06em;
+line-height: 1;
+color: var(–text);
+}
+
+header p {
+color: var(–muted);
+font-size: 0.9rem;
+margin-top: 0.5rem;
+font-weight: 300;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+}
+
+.week-grid {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+gap: 4px;
+margin-bottom: 3rem;
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 1rem;
+}
+
+.day-chip {
+text-align: center;
+padding: 0.5rem 0.25rem;
+border-radius: 8px;
+font-size: 0.7rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+}
+
+.day-chip.active { color: #fff; }
+.day-chip.rest { background: var(–warm); color: var(–muted); }
+.day-chip span { display: block; font-size: 0.6rem; font-weight: 400; margin-top: 2px; opacity: 0.8; }
+
+.days { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.day-card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 16px;
+overflow: hidden;
+}
+
+.day-header {
+display: flex;
+align-items: center;
+gap: 1rem;
+padding: 1.2rem 1.5rem;
+border-bottom: 1px solid var(–border);
+}
+
+.day-label {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 0.75rem;
+letter-spacing: 0.12em;
+color: var(–muted);
+text-transform: uppercase;
+min-width: 70px;
+}
+
+.day-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.6rem;
+letter-spacing: 0.06em;
+}
+
+.accent-dot {
+width: 10px;
+height: 10px;
+border-radius: 50%;
+margin-left: auto;
+flex-shrink: 0;
+}
+
+.day-body { padding: 1.2rem 1.5rem; }
+
+.muscle-group { margin-bottom: 1.4rem; }
+.muscle-group:last-child { margin-bottom: 0; }
+
+.muscle-label {
+font-size: 0.65rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.12em;
+color: var(–muted);
+margin-bottom: 0.6rem;
+padding-bottom: 0.4rem;
+border-bottom: 1px solid var(–border);
+}
+
+.exercises { display: flex; flex-direction: column; gap: 0.45rem; }
+
+.ex-row {
+display: grid;
+grid-template-columns: 1fr auto;
+align-items: center;
+gap: 1rem;
+padding: 0.55rem 0.8rem;
+border-radius: 8px;
+background: rgba(255,255,255,0.02);
+}
+
+.ex-name {
+font-size: 0.88rem;
+font-weight: 500;
+color: var(–text);
+}
+
+.ex-scheme {
+font-size: 0.75rem;
+font-weight: 600;
+color: var(–muted);
+white-space: nowrap;
+font-variant-numeric: tabular-nums;
+}
+
+.ex-row .warm-tag {
+display: inline-block;
+font-size: 0.6rem;
+background: var(–warm);
+color: var(–muted);
+border-radius: 4px;
+padding: 1px 5px;
+margin-right: 6px;
+vertical-align: middle;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+}
+
+.ex-row.failure .ex-name::after {
+content: ‘●’;
+font-size: 0.5rem;
+color: #e85d3a;
+margin-left: 6px;
+vertical-align: middle;
+}
+
+.rules {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1rem;
+margin-top: 3rem;
+}
+
+@media (max-width: 560px) { .rules { grid-template-columns: 1fr; } }
+
+.rule-card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 1.2rem 1.4rem;
+}
+
+.rule-card h3 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.1rem;
+letter-spacing: 0.08em;
+margin-bottom: 0.8rem;
+color: var(–text);
+}
+
+.rule-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+.rule-card li {
+font-size: 0.82rem;
+color: #9ca3af;
+padding-left: 1rem;
+position: relative;
+line-height: 1.4;
+}
+
+.rule-card li::before {
+content: ‘—’;
+position: absolute;
+left: 0;
+color: var(–muted);
+}
+
+.rule-card li strong { color: var(–text); font-weight: 600; }
+
+.legend {
+display: flex;
+align-items: center;
+gap: 1rem;
+margin-top: 1.5rem;
+font-size: 0.7rem;
+color: var(–muted);
+flex-wrap: wrap;
+}
+
+.legend span { display: flex; align-items: center; gap: 5px; }
+.legend .dot { width: 6px; height: 6px; border-radius: 50%; background: #e85d3a; }
+
+/* day accent colours */
+.push .day-title { color: var(–accent-push); }
+.pull .day-title { color: var(–accent-pull); }
+.legs .day-title { color: var(–accent-legs); }
+.upper .day-title { color: var(–accent-upper); }
+.lower .day-title { color: var(–accent-lower); }
+
+.push .accent-dot { background: var(–accent-push); }
+.pull .accent-dot { background: var(–accent-pull); }
+.legs .accent-dot { background: var(–accent-legs); }
+.upper .accent-dot { background: var(–accent-upper); }
+.lower .accent-dot { background: var(–accent-lower); }
+
+.push .day-chip.active { background: rgba(232,93,58,0.18); color: var(–accent-push); }
+.pull .day-chip.active { background: rgba(58,143,232,0.18); color: var(–accent-pull); }
+
+[data-chip=“mon”] { background: rgba(232,93,58,0.18); color: var(–accent-push); }
+[data-chip=“tue”] { background: rgba(58,143,232,0.18); color: var(–accent-pull); }
+[data-chip=“thu”] { background: rgba(194,93,232,0.18); color: var(–accent-legs); }
+[data-chip=“fri”] { background: rgba(232,164,58,0.18); color: var(–accent-upper); }
+[data-chip=“sun”] { background: rgba(58,232,122,0.18); color: var(–accent-lower); }
+</style>
+
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>5-Day Split</h1>
+    <p>1 warm-up + 2 hard sets · Wed &amp; Sun rest · ~45–60 min sessions</p>
+  </header>
+
+  <!-- Week overview -->
+
+  <div class="week-grid">
+    <div class="day-chip active" data-chip="mon">Mon<span>Push</span></div>
+    <div class="day-chip active" data-chip="tue">Tue<span>Pull</span></div>
+    <div class="day-chip rest">Wed<span>Rest</span></div>
+    <div class="day-chip active" data-chip="thu">Thu<span>Legs</span></div>
+    <div class="day-chip active" data-chip="fri">Fri<span>Upper</span></div>
+    <div class="day-chip active" data-chip="sun">Sat<span>Lower</span></div>
+    <div class="day-chip rest">Sun<span>Rest</span></div>
+  </div>
+
+  <div class="days">
+
+```
+<!-- MONDAY -->
+<div class="day-card push">
+  <div class="day-header">
+    <div class="day-label">Monday</div>
+    <div class="day-title">Push</div>
+    <div class="accent-dot"></div>
+  </div>
+  <div class="day-body">
+    <div class="muscle-group">
+      <div class="muscle-label">Chest</div>
+      <div class="exercises">
+        <div class="ex-row failure">
+          <span class="ex-name"><span class="warm-tag">W</span>Bench Press</span>
+          <span class="ex-scheme">2 × 6–8</span>
+        </div>
+        <div class="ex-row failure">
+          <span class="ex-name"><span class="warm-tag">W</span>Incline DB Press</span>
+          <span class="ex-scheme">2 × 8–10</span>
+        </div>
+      </div>
+    </div>
+    <div class="muscle-group">
+      <div class="muscle-label">Shoulders</div>
+      <div class="exercises">
+        <div class="ex-row failure">
+          <span class="ex-name"><span class="warm-tag">W</span>Machine Shoulder Press</span>
+          <span class="ex-scheme">2 × 8–10</span>
+        </div>
+        <div class="ex-row failure">
+          <span class="ex-name">Lateral Raises</span>
+          <span class="ex-scheme">2 × 12–15</span>
+        </div>
+      </div>
+    </div>
+    <div class="muscle-group">
+      <div class="muscle-label">Triceps</div>
+      <div class="exercises">
+        <div class="ex-row failure">
+          <span class="ex-name">Cable Pushdowns</span>
+          <span class="ex-scheme">2 × 10–12</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name">Overhead Extension</span>
+          <span class="ex-scheme">2 × 10–12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TUESDAY -->
+<div class="day-card pull">
+  <div class="day-header">
+    <div class="day-label">Tuesday</div>
+    <div class="day-title">Pull</div>
+    <div class="accent-dot"></div>
+  </div>
+  <div class="day-body">
+    <div class="muscle-group">
+      <div class="muscle-label">Back</div>
+      <div class="exercises">
+        <div class="ex-row failure">
+          <span class="ex-name"><span class="warm-tag">W</span>Lat Pulldown</span>
+          <span class="ex-scheme">2 × 6–8</span>
+        </div>
+        <div class="ex-row failure">
+          <span class="ex-name"><span class="warm-tag">W</span>Chest-Supported Row</span>
+          <span class="ex-scheme">2 × 8–10</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name">Seated Cable Row</span>
+          <span class="ex-scheme">2 × 10–12</span>
+        </div>
+      </div>
+    </div>
+    <div class="muscle-group">
+      <div class="muscle-label">Rear Delts</div>
+      <div class="exercises">
+        <div class="ex-row">
+          <span class="ex-name">Face Pulls</span>
+          <span class="ex-scheme">2 × 12–15</span>
+        </div>
+      </div>
+    </div>
+    <div class="muscle-group">
+      <div class="muscle-label">Biceps</div>
+      <div class="exercises">
+        <div class="ex-row failure">
+          <span class="ex-name">DB Curls</span>
+          <span class="ex-scheme">2 × 8–12</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name">Hammer Curls</span>
+          <span class="ex-scheme">2 × 10–12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THURSDAY -->
+<div class="day-card legs">
+  <div class="day-header">
+    <div class="day-label">Thursday</div>
+    <div class="day-title">Legs</div>
+    <div class="accent-dot"></div>
+  </div>
+  <div class="day-body">
+    <div class="muscle-group">
+      <div class="muscle-label">Quads / Glutes / Hamstrings</div>
+      <div class="exercises">
+        <div class="ex-row">
+          <span class="ex-name"><span class="warm-tag">W</span>Squats</span>
+          <span class="ex-scheme">2 × 5–8</span>
+        </div>
+        <div class="ex-row failure">
+          <span class="ex-name"><span class="warm-tag">W</span>Leg Press</span>
+          <span class="ex-scheme">2 × 8–10</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name"><span class="warm-tag">W</span>Romanian Deadlift</span>
+          <span class="ex-scheme">2 × 8–10</span>
+        </div>
+        <div class="ex-row failure">
+          <span class="ex-name">Leg Curl</span>
+          <span class="ex-scheme">2 × 10–12</span>
+        </div>
+      </div>
+    </div>
+    <div class="muscle-group">
+      <div class="muscle-label">Calves</div>
+      <div class="exercises">
+        <div class="ex-row">
+          <span class="ex-name">Calf Raises</span>
+          <span class="ex-scheme">2 × 12–20</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FRIDAY -->
+<div class="day-card upper">
+  <div class="day-header">
+    <div class="day-label">Friday</div>
+    <div class="day-title">Upper — Strength</div>
+    <div class="accent-dot"></div>
+  </div>
+  <div class="day-body">
+    <div class="muscle-group">
+      <div class="exercises">
+        <div class="ex-row">
+          <span class="ex-name"><span class="warm-tag">W</span>Bench Press</span>
+          <span class="ex-scheme">2 × 4–6</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name"><span class="warm-tag">W</span>Pull-ups / Heavy Pulldown</span>
+          <span class="ex-scheme">2 × 6–8</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name"><span class="warm-tag">W</span>Overhead Press</span>
+          <span class="ex-scheme">2 × 6–8</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name">Machine Row</span>
+          <span class="ex-scheme">2 × 8–10</span>
+        </div>
+      </div>
+    </div>
+    <div class="muscle-group">
+      <div class="muscle-label">Optional Arms</div>
+      <div class="exercises">
+        <div class="ex-row">
+          <span class="ex-name">Bicep + Tricep of choice</span>
+          <span class="ex-scheme">2 × ea.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUNDAY -->
+<div class="day-card lower">
+  <div class="day-header">
+    <div class="day-label">Saturday</div>
+    <div class="day-title">Lower + Accessories</div>
+    <div class="accent-dot"></div>
+  </div>
+  <div class="day-body">
+    <div class="muscle-group">
+      <div class="muscle-label">Posterior Chain</div>
+      <div class="exercises">
+        <div class="ex-row">
+          <span class="ex-name"><span class="warm-tag">W</span>Deadlift</span>
+          <span class="ex-scheme">2 × 3–5</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name">Bulgarian Split Squat</span>
+          <span class="ex-scheme">2 × 8–10 ea.</span>
+        </div>
+        <div class="ex-row failure">
+          <span class="ex-name">Hip Thrust</span>
+          <span class="ex-scheme">2 × 8–12</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name">Hamstring Curl</span>
+          <span class="ex-scheme">2 × 10–12</span>
+        </div>
+      </div>
+    </div>
+    <div class="muscle-group">
+      <div class="muscle-label">Calves + Core</div>
+      <div class="exercises">
+        <div class="ex-row">
+          <span class="ex-name">Calf Raises</span>
+          <span class="ex-scheme">2 × 15–20</span>
+        </div>
+        <div class="ex-row">
+          <span class="ex-name">Core</span>
+          <span class="ex-scheme">2–3 sets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div><!-- end .days -->
+
+  <!-- Rules -->
+
+  <div class="rules">
+    <div class="rule-card">
+      <h3>Rep Target Rule</h3>
+      <ul>
+        <li>Aim for <strong>~8 reps</strong> on each hard set</li>
+        <li>Hit 8 clean reps → <strong>increase weight</strong> next session</li>
+        <li>Failed reps → hold weight until you own it</li>
+      </ul>
+    </div>
+    <div class="rule-card">
+      <h3>Failure Rules</h3>
+      <ul>
+        <li><strong>Machines &amp; isolation</strong> → go to failure</li>
+        <li><strong>Free weight compounds</strong> → stop 1 rep before failure</li>
+        <li>Keeps you progressing instead of plateauing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="warm-tag" style="display:inline-block;font-size:0.6rem;background:#2a2d38;color:#6b7280;border-radius:4px;padding:1px 5px;font-weight:600;text-transform:uppercase;">W</span> = warm-up set included</span>
+    <span><span class="dot"></span> = taken to failure</span>
+  </div>
+
+</div>
+</body>
+</html>
